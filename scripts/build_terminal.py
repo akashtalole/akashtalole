@@ -16,7 +16,7 @@ from html import escape
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
-FS, CW, LH = 14, 8.4, 22  # font size, column width, row height
+FS, CW, LH = 12, 7.2, 19  # font size, column width, row height (set per layout)
 PAD, BAR = 20, 38         # side padding, title bar height
 
 THEMES = {
@@ -37,17 +37,17 @@ def row(wait, *spans):
 GAP = row(.05)
 
 WIDE = dict(
-    cols=100, rows=25, title="akash — lead-ai-engineer — 100×25",
-    placeholder="Open a command below to look closer",
+    font=12, line=19, cols=116, rows=33, title="akash — lead-ai-engineer — 116×33",
+    placeholder='Try "what should we build next?"',
     status=("? for shortcuts", "~/akashtalole  main"),
     hero=dict(rows=7, split=42, text=[
         (1, 19, "Akash Talole", "b"), (2, 19, "Lead AI Engineer", "acc"),
         (4, 19, "Multi-agent systems", "dim"), (5, 19, "Agent security", "dim"),
-        (1, 45, "What's here", "acc"),
-        (2, 45, "/projects   things you can open and run", "fg"),
-        (3, 45, "/security   the agent security workshops", "fg"),
-        (4, 45, "/stack      what I build with", "fg"),
-        (5, 45, "Commands are below this window", "dim")]),
+        (1, 45, "Focus", "acc"),
+        (2, 45, "Agentic AI and coding agents", "fg"),
+        (3, 45, "Securing agents against the OWASP agentic Top 10", "fg"),
+        (4, 45, "Observability: latency, quality and cost", "fg"),
+        (5, 45, "Open to open source collaboration", "dim")]),
     steps=[
         ("hero",), GAP,
         ("type", "what has akash shipped?"),
@@ -76,8 +76,8 @@ WIDE = dict(
     ])
 
 NARROW = dict(
-    cols=44, rows=26, title="akash — lead-ai-engineer",
-    placeholder="Open a command below",
+    font=13, line=20, cols=44, rows=35, title="akash — lead-ai-engineer",
+    placeholder='Try "what do we build next?"',
     status=("? for shortcuts", "main"),
     hero=dict(rows=6, split=None, text=[
         (1, 19, "Akash Talole", "b"), (2, 19, "Lead AI Engineer", "acc"),
@@ -131,7 +131,7 @@ def base(r):
 def hero(h, cols):
     height = h["rows"] * LH
     out = [f'<rect x="0" y="4" width="{cols * CW:.1f}" height="{height - 8}" rx="8" class="box" style="stroke:var(--acc)"/>']
-    px, colour = 8, {"S": "snow", "R": "rock", "F": "acc"}
+    px, colour = 7, {"S": "snow", "R": "rock", "F": "acc"}
     top = (height - len(MOUNTAIN) * px * 1.5) / 2
     for j, line in enumerate(MOUNTAIN):
         for i, c in enumerate(line):
@@ -145,6 +145,9 @@ def hero(h, cols):
 
 
 def build(spec, theme, static=False):
+    global FS, CW, LH
+    FS, LH = spec["font"], spec["line"]
+    CW = FS * .6
     cols, vis = spec["cols"], spec["rows"]
     inner = cols * CW
     W = inner + 2 * PAD
